@@ -96,7 +96,27 @@ public class VehicleDaoJdbc implements VehicleDao {
         }
         return vehicles;
     }
-
+    
+    @Override
+    public List<Vehicle> searchByBrand(String brand) throws SQLException {
+        
+        List<Vehicle> vehicles = new ArrayList<>();
+        
+        String sql = "SELECT " + COLUMNS + " FROM vehicles WHERE brand = ? ORDER BY licenseplate";
+        
+        try (Connection connection = connect(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            
+            statement.setString(1, brand);
+            
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    vehicles.add(readVehicle(result));
+                }
+            }
+        }
+        return vehicles;
+    }
+    
     @Override
     public boolean delete(String licenseplate) throws SQLException {
         try (Connection connection = connect();

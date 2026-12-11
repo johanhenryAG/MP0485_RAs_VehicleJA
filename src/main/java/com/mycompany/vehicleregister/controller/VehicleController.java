@@ -29,6 +29,10 @@ public class VehicleController {
     public List<Vehicle> findByType(String type) throws SQLException {
         return dao.findByType(type);
     }
+    
+    public List<Vehicle> searchByBrand(String brand) throws SQLException {
+        return dao.searchByBrand(brand);
+    }
 
     public boolean delete(String licenseplate) throws SQLException {
         return dao.delete(licenseplate);
